@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ef4b25">
+    <title>مطبخ زعتر - طعم البيت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ef4b25;
+            --orange-dark: #ce3412;
+            --cream: #fff8ef;
+            --ink: #231f20;
+            --muted: #746e69;
+            --green: #2f6a45;
+            --line: #eee5dc;
+            --shadow: 0 18px 45px rgba(84, 57, 38, .12);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: "Tajawal", sans-serif;
+            color: var(--ink);
+            background: #fff;
+        }
+        button, input { font-family: inherit; }
+        button { cursor: pointer; }
+
+        .announcement {
+            background: var(--ink);
+            color: #fff;
+            text-align: center;
+            font-size: 13px;
+            padding: 8px 16px;
+        }
+
+        .nav {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            background: #fff;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: 800;
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--orange);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 22px;
+            transform: rotate(-8deg);
+        }
+        .nav-links { display: flex; gap: 34px; }
+        .nav-links a {
+            color: #3d3936;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .nav-links a:hover { color: var(--orange); }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .icon-btn {
+            border: 1px solid var(--line);
+            background: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 20px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 11px;
+            display: grid;
+            place-items: center;
+            border: 2px solid #fff;
+        }
+        .order-btn {
+            border: 0;
+            background: var(--orange);
+            color: #fff;
+            border-radius: 30px;
+            height: 44px;
+            padding: 0 22px;
+            font-weight: 800;
+        }
+        .order-btn:hover { background: var(--orange-dark); }
+        .menu-toggle { display: none; }
+
+        .hero {
+            background: var(--cream);
+            min-height: 550px;
+            overflow: hidden;
+        }
+        .hero-inner {
+            max-width: 1180px;
+            min-height: 550px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            display: grid;
+            grid-template-columns: 48% 52%;
+            align-items: center;
+        }
+        .hero-copy { position: relative; z-index: 2; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--orange);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 32px;
+            height: 2px;
+            background: var(--orange);
+        }
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(48px, 6vw, 78px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+        h1 span { color: var(--orange); }
+        .hero-copy p {
+            max-width: 490px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.9;
+            margin: 0 0 28px;
+        }
+        .hero-actions { display: flex; gap: 12px; align-items: center; }
+        .primary-btn, .secondary-btn {
+            height: 52px;
+            border-radius: 30px;
+            padding: 0 26px;
+            font-weight: 800;
+            border: 0;
+        }
+        .primary-btn { background: var(--orange); color: #fff; }
+        .secondary-btn {
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+        .hero-art {
+            position: relative;
+            height: 455px;
+        }
+        .hero-circle {
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            background: #f8dfbd;
+            right: 20px;
+            top: 10px;
+        }
+        .hero-img {
+            position: absolute;
+            width: 510px;
+            height: 510px;
+            object-fit: cover;
+            border-radius: 50%;
+            left: -28px;
+            top: -22px;
+            border: 14px solid #fff;
+            box-shadow: var(--shadow);
+        }
+        .rating-card {
+            position: absolute;
+            right: -10px;
+            bottom: 18px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .rating-card strong { display: block; }
+        .stars { color: #f7b500; direction: ltr; font-size: 14px; }
+
+        .section {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 82px 24px;
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            margin: 5px 0 0;
+            font-size: 38px;
+        }
+        .section-kicker { color: var(--orange); font-weight: 800; }
+        .view-all {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 800;
+            border-bottom: 2px solid var(--orange);
+            padding-bottom: 4px;
+        }
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+        .category {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 18px;
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+        .category:hover, .category.active {
+            background: var(--orange);
+            color: #fff;
+            border-color: var(--orange);
+            transform: translateY(-4px);
+        }
+        .category span { font-size: 30px; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .card {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            background: #fff;
+            transition: .25s ease;
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+        .card-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .card-body { padding: 18px; }
+        .card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+        .card h3 { margin: 0 0 7px; font-size: 20px; }
+        .card p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .price { color: var(--orange); font-weight: 800; font-size: 20px; white-space: nowrap; }
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+        }
+        .add-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--ink);
+            color: #fff;
+            font-size: 22px;
+        }
+        .add-btn:hover { background: var(--orange); }
+
+        .promo {
+            max-width: 1132px;
+            margin: 10px auto 82px;
+            min-height: 230px;
+            border-radius: 28px;
+            background: var(--green);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 38px 58px;
+            position: relative;
+            overflow: hidden;
+        }
+        .promo::after {
+            content: "";
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 45px solid rgba(255,255,255,.07);
+            position: absolute;
+            left: 300px;
+        }
+        .promo h2 { font-size: 38px; margin: 8px 0; }
+        .promo p { opacity: .85; }
+        .promo-code {
+            background: #fff;
+            color: var(--green);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-weight: 800;
+            border: 2px dashed #9ab5a4;
+            z-index: 2;
+        }
+
+        .footer {
+            background: var(--ink);
+            color: #fff;
+            padding: 38px 24px;
+        }
+        .footer-inner {
+            max-width: 1132px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer .brand { color: #fff; }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--ink);
+            color: #fff;
+            border-radius: 14px;
+            padding: 14px 18px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .3s;
+            z-index: 20;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: grid; }
+            .nav-links.open {
+                display: flex;
+                position: absolute;
+                top: 114px;
+                right: 20px;
+                left: 20px;
+                z-index: 10;
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                box-shadow: var(--shadow);
+                padding: 18px;
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero-inner { grid-template-columns: 54% 46%; }
+            .hero-art { height: 400px; }
+            .hero-circle { width: 330px; height: 330px; }
+            .hero-img { width: 390px; height: 390px; left: -15px; }
+            .categories { grid-template-columns: repeat(3, 1fr); }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 650px) {
+            .announcement { font-size: 11px; }
+            .nav { height: 68px; padding: 0 16px; }
+            .nav-links.open { top: 100px; }
+            .brand { font-size: 19px; }
+            .brand-mark { width: 36px; height: 36px; }
+            .order-btn { display: none; }
+            .hero-inner {
+                min-height: 680px;
+                grid-template-columns: 1fr;
+                padding: 38px 18px 20px;
+                align-content: start;
+            }
+            h1 { font-size: 49px; letter-spacing: -2px; }
+            .hero-copy p { font-size: 16px; }
+            .hero-art { height: 330px; margin-top: 24px; }
+            .hero-circle { width: 300px; height: 300px; right: 50%; transform: translateX(50%); }
+            .hero-img { width: 330px; height: 330px; left: 50%; transform: translateX(-50%); top: 5px; border-width: 8px; }
+            .rating-card { right: 0; bottom: 0; }
+            .section { padding: 58px 16px; }
+            .section h2 { font-size: 31px; }
+            .section-head { align-items: center; }
+            .categories { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .category { height: 92px; font-size: 13px; }
+            .category span { font-size: 25px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .card-image { height: 240px; }
+            .promo {
+                margin: 0 16px 58px;
+                padding: 32px 24px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 16px;
+            }
+            .promo h2 { font-size: 31px; }
+            .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcement">توصيل مجاني للطلبات فوق 300 جنيه • نوصل لباب البيت خلال 30 دقيقة</div>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+        <a class="brand" href="#">
+            <span class="brand-mark">زعتر</span>
+            مطبخ زعتر
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#">الرئيسية</a>
+            <a href="#menu">قائمة الطعام</a>
+            <a href="#offers">العروض</a>
+            <a href="#contact">تواصل معنا</a>
+        </div>
+        <div class="nav-actions">
+            <button class="icon-btn" aria-label="البحث">⌕</button>
+            <button class="icon-btn" aria-label="سلة المشتريات" id="cartBtn">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="order-btn" onclick="document.getElementById('menu').scrollIntoView()">اطلب الآن</button>
+            <button class="icon-btn menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow">نكهات أصيلة، كل يوم</div>
+                <h1>كل أكلة<br><span>تحكي حكاية.</span></h1>
+                <p>اختيارات طازجة من مكونات محلية، معدة بحب ووصفات مصرية أصيلة توصل لك ساخنة ولذيذة.</p>
+                <div class="hero-actions">
+                    <button class="primary-btn" onclick="document.getElementById('menu').scrollIntoView()">اطلب الآن</button>
+                    <button class="secondary-btn" onclick="document.getElementById('offers').scrollIntoView()">شوف العروض</button>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="hero-circle"></div>
+                <img class="hero-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="طبق بيتزا طازجة">
+                <div class="rating-card">
+                    <div style="font-size:28px">4.9</div>
+                    <div><strong>تقييم العملاء</strong><div class="stars">★★★★★</div></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="menu">
+            <div class="section-head">
+                <div>
+                    <span class="section-kicker">اختياراتنا المميزة</span>
+                    <h2>أكثر الأطباق طلبًا</h2>
+                </div>
+                <a class="view-all" href="#menu">عرض الكل</a>
+            </div>
+
+            <div class="categories">
+                <button class="category active" data-category="all"><span>🍽️</span>الكل</button>
+                <button class="category" data-category="main"><span>🍗</span>فطار وغداء</button>
+                <button class="category" data-category="grill"><span>🥩</span>مشويات</button>
+                <button class="category" data-category="pizza"><span>🍕</span>بيتزا</button>
+                <button class="category" data-category="drinks"><span>🥤</span>مشروبات</button>
+                <button class="category" data-category="dessert"><span>🍰</span>حلويات</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <article class="card" data-category="main">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="دجاج مشوي بالخضار">
+                    <div class="card-body">
+                        <div class="card-top"><h3>دجاج مشوي بالخضار</h3><span class="price">220 ج</span></div>
+                        <p>دجاج متبل بتوابلنا الخاصة مع خضار موسمية وأرز بسمتي.</p>
+                        <div class="card-bottom"><span class="stars">★★★★★</span><button class="add-btn" aria-label="أضف دجاج مشوي للسلة" data-name="دجاج مشوي بالخضار">+</button></div>
+                    </div>
+                </article>
+                <article class="card" data-category="grill">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=85" alt="كباب مشوي">
+                    <div class="card-body">
+                        <div class="card-top"><h3>كباب بلدي مشوي</h3><span class="price">280 ج</span></div>
+                        <p>لحم بلدي طازج مشوي على الفحم مع طحينة وسلطة محلية.</p>
+                        <div class="card-bottom"><span class="stars">★★★★★</span><button class="add-btn" aria-label="أضف كباب للسلة" data-name="كباب بلدي مشوي">+</button></div>
+                    </div>
+                </article>
+                <article class="card" data-category="pizza">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=85" alt="بيتزا مارغريتا">
+                    <div class="card-body">
+                        <div class="card-top"><h3>بيتزا مارغريتا</h3><span class="price">190 ج</span></div>
+                        <p>صلصة طماطم وطازجة وجبنة موزاريلا وريحان مميز.</p>
+                        <div class="card-bottom"><span class="stars">★★★★★</span><button class="add-btn" aria-label="أضف بيتزا للسلة" data-name="بيتزا مارغريتا">+</button></div>
+                    </div>
+                </article>
+                <article class="card" data-category="main">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="سلطة خضراء طازجة">
+                    <div class="card-body">
+                        <div class="card-top"><h3>سلطة زعتر الخضراء</h3><span class="price">95 ج</span></div>
+                        <p>خضار موسمية وجبنة فيتا وجوز وصوص خل بلسمك طبيعي.</p>
+                        <div class="card-bottom"><span class="stars">★★★★★</span><button class="add-btn" aria-label="أضف سلطة للسلة" data-name="سلطة زعتر الخضراء">+</button></div>
+                    </div>
+                </article>
+                <article class="card" data-category="drinks">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="عصير طازج">
+                    <div class="card-body">
+                        <div class="card-top"><h3>عصير موهتو مانجو</h3><span class="price">75 ج</span></div>
+                        <p>مانجو طازج مع نعناع وليمون وثلج ليكمل كل وجبة.</p>
+                        <div class="card-bottom"><span class="stars">★★★★★</span><button class="add-btn" aria-label="أضف عصير للسلة" data-name="عصير موهتو مانجو">+</button></div>
+                    </div>
+                </article>
+                <article class="card" data-category="dessert">
+                    <img class="card-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="كيكة شوكولاتة">
+                    <div class="card-body">
+                        <div class="card-top"><h3>كيكة الشوكولاتة</h3><span class="price">120 ج</span></div>
+                        <p>شوكولاتة غنية مع صوص الشوكولاتة البلجيكي الطازج.</p>
+                        <div class="card-bottom"><span class="stars">★★★★★</span><button class="add-btn" aria-label="أضف كيكة للسلة" data-name="كيكة الشوكولاتة">+</button></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="promo" id="offers">
+            <div>
+                <span>عرض الأسبوع</span>
+                <h2>خصم 20% على طلبك الأول</h2>
+                <p>اكتب الكود عند إتمام الطلب واستمتع بتوفيرك.</p>
+            </div>
+            <div class="promo-code">ZAATAR20</div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <a class="brand" href="#"><span class="brand-mark">زعتر</span>مطبخ زعتر</a>
+            <div>جاهزون للطلب يوميًا من 10 صباحًا حتى 12 مساءً</div>
+            <div>0123 456 7890</div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
+
+    <script>
+        const cartCount = document.getElementById("cartCount");
+        const toast = document.getElementById("toast");
+        let count = 0;
+
+        document.querySelectorAll(".add-btn").forEach((button) => {
+            button.addEventListener("click", () => {
+                count++;
+                cartCount.textContent = count;
+                toast.textContent = `${button.dataset.name} تمت إضافته للسلة`;
+                toast.classList.add("show");
+                window.setTimeout(() => toast.classList.remove("show"), 2200);
+            });
+        });
+
+        document.querySelectorAll(".category").forEach((button) => {
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".category").forEach((item) => item.classList.remove("active"));
+                button.classList.add("active");
+                const category = button.dataset.category;
+                document.querySelectorAll(".card").forEach((card) => {
+                    card.style.display = category === "all" || card.dataset.category === category ? "block" : "none";
+                });
+            });
+        });
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => navLinks.classList.remove("open"));
+        });
+    </script>
+</body>
+</html>
